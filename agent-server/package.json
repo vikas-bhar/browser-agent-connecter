@@ -1,0 +1,30 @@
+{
+  "name": "browser-agent-connecter-server",
+  "version": "1.0.0",
+  "description": "WebSocket agent server for the Browser Agent Connecter extension — exposes browser tools to LLM agents via MCP.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "browser-agent-connecter": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "demo": "node examples/agent-demo.js",
+    "test": "node test/e2e.test.js"
+  },
+  "keywords": [
+    "browser",
+    "agent",
+    "mcp",
+    "automation",
+    "chrome-extension",
+    "llm"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

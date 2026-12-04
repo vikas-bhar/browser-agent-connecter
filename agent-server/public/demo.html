@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo Shop — Browser Agent Connecter test page</title>
+<style>
+  :root{--bg:#f7f8fc;--card:#fff;--ink:#111827;--muted:#6b7280;--brand:#6366f1;--border:#e5e7eb;--ok:#059669}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .nav{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;gap:16px}
+  .nav b{font-size:16px}
+  .nav input{flex:1;max-width:340px;margin-left:auto;padding:9px 13px;border:1px solid var(--border);border-radius:9px;font-size:13px}
+  .nav button{padding:9px 16px;background:var(--brand);color:#fff;border:0;border-radius:9px;font-weight:650;cursor:pointer}
+  main{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+  h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 28px}
+  .note{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:12px;padding:12px 16px;font-size:13px;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .product{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;transition:.15s}
+  .product:hover{box-shadow:0 8px 24px rgba(17,24,39,.07);transform:translateY(-2px)}
+  .thumb{height:96px;border-radius:10px;margin-bottom:12px;display:grid;place-items:center;font-size:34px}
+  .product h3{margin:0 0 4px;font-size:15px}
+  .price{color:var(--ok);font-weight:700;font-size:14px}
+  .product button{margin-top:11px;width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;font-weight:600}
+  .product button:hover{border-color:var(--brand);color:var(--brand)}
+  form.contact{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:34px}
+  form.contact h2{margin:0 0 4px;font-size:18px}
+  form.contact p{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fields .full{grid-column:1/-1}
+  label{display:block;font-size:12px;font-weight:650;color:#374151;margin-bottom:6px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit}
+  textarea{min-height:88px;resize:vertical}
+  .submit{margin-top:16px;padding:11px 22px;background:var(--brand);color:#fff;border:0;border-radius:9px;font-weight:650;cursor:pointer}
+  .result{margin-top:14px;font-size:13px;font-weight:600;color:var(--ok);display:none}
+  #cart-count{background:var(--brand);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:5px}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <b>🛍️ Demo Shop</b>
+    <input id="search" placeholder="Search products…" aria-label="Search products" />
+    <button id="cart-btn">Cart<span id="cart-count">0</span></button>
+  </nav>
+
+  <main>
+    <h1>Demo Shop</h1>
+    <p class="lead">A sandbox page for testing the Browser Agent Connecter extension.</p>
+    <div class="note">
+      Ask your agent to: <b>“list the products and their prices”</b>, <b>“search for headphones”</b>,
+      <b>“fill in the contact form”</b>, or <b>“click the first product's Add to cart button”</b>.
+    </div>
+
+    <section class="grid" id="products"></section>
+
+    <form class="contact" id="contact">
+      <h2>Contact us</h2>
+      <p>Fill this form — the agent can do it for you.</p>
+      <div class="fields">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Ada Lovelace" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="ada@example.com" />
+        </div>
+        <div>
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="sales">Sales</option>
+            <option value="support">Support</option>
+            <option value="press">Press</option>
+          </select>
+        </div>
+        <div>
+          <label for="role">Role</label>
+          <input id="role" name="role" placeholder="Engineer" />
+        </div>
+        <div class="full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Say hello…"></textarea>
+        </div>
+      </div>
+      <button class="submit" type="submit">Send message</button>
+      <p class="result" id="result">✓ Message sent — the agent filled this form.</p>
+    </form>
+  </main>
+
+<script>
+const PRODUCTS = [
+  { emoji: '🎧', name: 'Aurora Headphones', price: '$129', color: '#eef2ff' },
+  { emoji: '⌨️', name: 'Mech Keyboard', price: '$89', color: '#ecfdf5' },
+  { emoji: '🖱️', name: 'Silent Mouse', price: '$39', color: '#fef3c7' },
+  { emoji: '🖥️', name: '4K Monitor', price: '$349', color: '#fee2e2' },
+  { emoji: '🔌', name: 'USB-C Hub', price: '$59', color: '#e0f2fe' },
+  { emoji: '📷', name: 'Webcam Pro', price: '$99', color: '#f3e8ff' },
+];
+
+const grid = document.getElementById('products');
+PRODUCTS.forEach((p) => {
+  const el = document.createElement('article');
+  el.className = 'product';
+  el.dataset.name = p.name;
+  el.innerHTML = `
+    <div class="thumb" style="background:${p.color}">${p.emoji}</div>
+    <h3>${p.name}</h3>
+    <div class="price">${p.price}</div>
+    <button class="add">Add to cart</button>`;
+  el.querySelector('.add').addEventListener('click', () => {
+    const c = document.getElementById('cart-count');
+    c.textContent = Number(c.textContent) + 1;
+  });
+  grid.appendChild(el);
+});
+
+let cart = 0;
+document.getElementById('cart-btn').addEventListener('click', () => {
+  alert('Cart has ' + document.getElementById('cart-count').textContent + ' item(s).');
+});
+
+document.getElementById('search').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.product').forEach((el) => {
+    el.style.display = el.dataset.name.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+
+document.getElementById('contact').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('result').style.display = 'block';
+});
+</script>
+</body>
+</html>

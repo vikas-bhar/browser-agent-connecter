@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser Agent Connecter</title>
+  <link rel="stylesheet" href="ui.css" />
+</head>
+<body class="popup">
+  <header class="popup-header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="26" height="26" />
+      <div>
+        <h1>Agent Connecter</h1>
+        <p>Site → AI agent bridge</p>
+      </div>
+    </div>
+    <span id="statusPill" class="pill pill--off">Disconnected</span>
+  </header>
+
+  <section class="current-page">
+    <div class="row">
+      <span class="label">Page</span>
+      <span id="pageTitle" class="value">—</span>
+    </div>
+    <div class="row">
+      <span class="label">URL</span>
+      <span id="pageUrl" class="value mono ellipsis">—</span>
+    </div>
+  </section>
+
+  <section class="connect-form">
+    <label for="serverUrl">Agent server</label>
+    <input id="serverUrl" type="text" spellcheck="false" placeholder="ws://127.0.0.1:8787" />
+    <label for="token">Token <span class="hint">(optional)</span></label>
+    <input id="token" type="password" spellcheck="false" placeholder="shared secret" />
+    <div class="actions">
+      <button id="connectBtn" class="btn btn--primary">Connect</button>
+      <button id="disconnectBtn" class="btn">Disconnect</button>
+    </div>
+    <p id="errorText" class="error" hidden></p>
+  </section>
+
+  <section class="test-actions">
+    <p class="section-title">Test against this page</p>
+    <div class="chips">
+      <button class="chip" data-action="get_page_info">Page info</button>
+      <button class="chip" data-action="get_page_text">Page text</button>
+      <button class="chip" data-action="get_links">Links</button>
+      <button class="chip" data-action="screenshot">Screenshot</button>
+    </div>
+  </section>
+
+  <details class="output-wrap">
+    <summary>Response</summary>
+    <pre id="output">{}</pre>
+  </details>
+
+  <footer class="popup-footer">
+    <a href="#" id="openOptions">Settings</a>
+    <span class="dot">•</span>
+    <span id="stats">0 msg</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser Agent Connecter — Settings</title>
+  <link rel="stylesheet" href="ui.css" />
+</head>
+<body class="options">
+  <h1>Browser Agent Connecter</h1>
+  <p class="sub">Bridge any website to an AI agent over a local WebSocket connection.</p>
+
+  <div class="card">
+    <h2>Connection</h2>
+    <p class="card-sub">Point the extension at your agent server. The default server ships in <code>agent-server/</code>.</p>
+
+    <div class="field">
+      <label for="serverUrl">WebSocket server URL</label>
+      <input id="serverUrl" type="text" spellcheck="false" placeholder="ws://127.0.0.1:8787" />
+      <p class="desc">Use <code>ws://</code> for local development and <code>wss://</code> for a remote agent.</p>
+    </div>
+
+    <div class="field">
+      <label for="token">Shared token</label>
+      <input id="token" type="password" spellcheck="false" placeholder="optional shared secret" />
+      <p class="desc">If your server sets <code>AGENT_TOKEN</code>, enter the same value here.</p>
+    </div>
+
+    <div class="field switch">
+      <div>
+        <label for="autoConnect" style="margin:0">Auto-connect on startup</label>
+        <p class="desc">Reconnect automatically whenever the browser starts.</p>
+      </div>
+      <input id="autoConnect" type="checkbox" />
+    </div>
+
+    <div class="save-row">
+      <button id="saveBtn" class="btn btn--primary">Save</button>
+      <span id="saveNote" class="save-note" hidden>Saved ✓</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Supported actions</h2>
+    <p class="card-sub">These are the actions an agent can invoke on the active page.</p>
+    <table class="actions-table">
+      <thead><tr><th>Action</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>get_page_info</code></td><td>Title, URL, meta tags, headings</td></tr>
+        <tr><td><code>get_page_text</code></td><td>Readable text of the whole page</td></tr>
+        <tr><td><code>get_page_html</code></td><td>Raw HTML (truncated)</td></tr>
+        <tr><td><code>get_elements</code></td><td>Visible interactive elements with CSS selectors</td></tr>
+        <tr><td><code>get_forms</code></td><td>Forms and their fields</td></tr>
+        <tr><td><code>get_links</code></td><td>Links with text and href</td></tr>
+        <tr><td><code>get_element</code></td><td>Details of one element by selector/text</td></tr>
+        <tr><td><code>click</code></td><td>Click a button, link or element</td></tr>
+        <tr><td><code>type</code></td><td>Type into input / textarea (optionally submit)</td></tr>
+        <tr><td><code>fill_form</code></td><td>Fill many inputs at once</td></tr>
+        <tr><td><code>select_option</code></td><td>Choose an option in a select</td></tr>
+        <tr><td><code>scroll</code></td><td>Scroll up/down or to a selector</td></tr>
+        <tr><td><code>highlight</code></td><td>Flash an outline around an element</td></tr>
+        <tr><td><code>wait_for</code></td><td>Wait until an element appears</td></tr>
+        <tr><td><code>execute</code></td><td>Run JS in the page (⚠ powerful)</td></tr>
+        <tr><td><code>navigate</code> / <code>new_tab</code> / <code>list_tabs</code></td><td>Tab control</td></tr>
+        <tr><td><code>screenshot</code></td><td>Visible-area screenshot as data URL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Status</h2>
+    <p class="card-sub" id="statusLine">Reading…</p>
+    <div class="save-row">
+      <button id="reconnectBtn" class="btn">Reconnect now</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

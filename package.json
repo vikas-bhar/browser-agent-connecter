@@ -1,0 +1,18 @@
+{
+  "name": "browser-agent-connecter-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser Agent Connecter — extension + agent server workspace",
+  "type": "module",
+  "scripts": {
+    "start": "npm --prefix agent-server start",
+    "demo": "npm --prefix agent-server run demo",
+    "test": "node --test \"extension/test/*.test.js\" \"agent-server/test/*.test.js\"",
+    "test:server": "npm --prefix agent-server test",
+    "test:extension": "node --test \"extension/test/*.test.js\""
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  },
+  "license": "MIT"
+}
